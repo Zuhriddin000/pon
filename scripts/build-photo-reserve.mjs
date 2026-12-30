@@ -40,6 +40,8 @@ const css = [
   '#whprHud .whpr-label small{font-size:9px;color:#b5c6ad;white-space:nowrap}',
   '#whprHud button{min-height:36px;padding:0 11px;border-radius:9px;border:1px solid rgba(210,231,200,.24);background:rgba(70,102,68,.62);color:#f2f6ee;font:700 10px system-ui,sans-serif}',
   '#whprHud button.whpr-exit{background:rgba(50,62,52,.8)}',
+  'body.whpr-photo-mode #hud{display:none!important}',
+  'body.whpr-photo-mode #controls{display:none!important}',
   '#whUI.whpr-photo-mode [data-a]{display:none!important}',
   '#whUI.whpr-photo-mode #whLook,#whUI.whpr-photo-mode #whPad{display:block!important}',
   '#whUI.whpr-photo-mode #whAim,#whUI.whpr-photo-mode #whOptic,#whUI.whpr-photo-mode #whNightVisionOverlay,#whUI.whpr-photo-mode #whZoomControl{display:none!important}',
