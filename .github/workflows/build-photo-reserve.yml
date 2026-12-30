@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - ".github/workflows/build-photo-reserve.yml"
+      - "scripts/build-photo-reserve.mjs"
+      - "WILD_HUNT_stage42_fishing_hitbox_and_difficulty (1).html"
   workflow_dispatch:
 
 permissions:
