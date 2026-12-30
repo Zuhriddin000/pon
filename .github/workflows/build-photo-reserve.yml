@@ -25,6 +25,14 @@ jobs:
       - name: Build and syntax-check
         run: node scripts/build-photo-reserve.mjs
 
+      - name: Upload HTML download
+        uses: actions/upload-artifact@v4
+        with:
+          name: WILD_HUNT_photo_reserve_300m
+          path: WILD_HUNT_photo_reserve_300m.html
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Commit generated HTML
         run: |
           git config user.name "github-actions[bot]"
