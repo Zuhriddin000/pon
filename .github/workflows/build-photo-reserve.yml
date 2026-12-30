@@ -1,0 +1,34 @@
+name: Build 300m Photo Reserve
+
+on:
+  push:
+    paths:
+      - ".github/workflows/build-photo-reserve.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-photo-reserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build and syntax-check
+        run: node scripts/build-photo-reserve.mjs
+
+      - name: Commit generated HTML
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add WILD_HUNT_photo_reserve_300m.html
+          git commit -m "Build separate 300m photo reserve map"
+          git push
